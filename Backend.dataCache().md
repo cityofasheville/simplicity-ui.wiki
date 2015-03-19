@@ -1,8 +1,8 @@
 ## if $stateParams.searchby == 'address' 
 expect $stateParams.id to be a single civic address id
 
-1. addGeoJsonForSearchToDataCache(civic address id)
-2. queryDataCacheWithASingleId(civic address id)
+1. addGeoJsonForSearchToDataCache(civic address id): adds a property on the dataCache object called searchGeoJSON that contains the GeoJson of the features that a user is searching by, which in this case is a civic address id
+2. queryDataCacheWithASingleId(civic address id): queries the dataCache table using a civic address id and builds a data cache object based on the results of the query, and returns the data cache object
 
 
 ## if $stateParams.searchby == 'street_name' 
@@ -12,7 +12,7 @@ expect $stateParams.id to be a comma separated list of centerline_ids (convert t
 2. build an array of civic address ids from cross reference table
 3. build a map of pinnums to civic address ids
 4. addGeoJsonForSearchToDataCache(array of centerline ids): adds a property on the dataCache object called searchGeoJSON that contains the GeoJson of the features that a user is searching by, which in this case is centerline ids
-5. queryDataCacheWithAnArrayOfIds(array of civic address ids)
+5. queryDataCacheWithAnArrayOfIds(array of civic address ids): queries the dataCache table using an array civic address ids and builds a data cache object based on the results of the query, duplicate crime and development points are removed, and returns the data cache object
 
 
 ## if $stateParams.searchby == 'owner_name' || 'pinnum' 
@@ -23,7 +23,7 @@ expect $stateParams.id to be a comma separated list of pinnums (for owners these
 2. build an array of civic address ids from cross reference table
 3. build a map of pinnums to civic address ids
 4. addGeoJsonForSearchToDataCache(array of civic address ids): adds a property on the dataCache object called searchGeoJSON that contains the GeoJson of the features that a user is searching by, which in this case is the civic address ids associated with the properties owned by the owner or property associated with the pinnum
-5. queryDataCacheWithAnArrayOfIds(array of civic address ids)
+5. queryDataCacheWithAnArrayOfIds(array of civic address ids): queries the dataCache table using an array civic address ids and builds a data cache object based on the results of the query, duplicate crime and development points are removed, and returns the data cache object
 
 ## if $stateParams.searchby == 'neighborhood' 
 expect $stateParams.id to be a neighborhood name
