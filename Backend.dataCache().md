@@ -22,7 +22,7 @@ expect $stateParams.id to be a comma separated list of pinnums (for owners these
 1. queryBackend(crossReferenceTable, {where :  pinnum in (pinnums)}): Crossreference the pinnums to get the civic address ids for each pinnum
 2. build an array of civic address ids from cross reference table
 3. build a map of pinnums to civic address ids
-4. addGeoJsonForSearchToDataCache(array of civic address ids): adds a property on the dataCache object called searchGeoJSON that contains the GeoJson of the features that a user is searching by, which in this case is the civic address ids associated with the properties
+4. addGeoJsonForSearchToDataCache(array of civic address ids): adds a property on the dataCache object called searchGeoJSON that contains the GeoJson of the features that a user is searching by, which in this case is the civic address ids associated with the properties owned by the owner or property associated with the pinnum
 5. queryDataCacheWithAnArrayOfIds(array of civic address ids)
 
 ## if $stateParams.searchby == 'neighborhood' 
