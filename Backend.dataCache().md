@@ -11,7 +11,7 @@ expect $stateParams.id to be a comma separated list of centerline_ids (convert t
 1. queryBackend(crossReferenceTable, {where : centerline_id in (centerline ids)}): Crossreference the centerline ids to get the civic address ids and pinnums along the road
 2. build an array of civic address ids from cross reference table
 3. build a map of pinnums to civic address ids
-4. addGeoJsonForSearchToDataCache(array of centerline ids)
+4. addGeoJsonForSearchToDataCache(array of centerline ids): adds a property on the dataCache object called searchGeoJSON that contains the GeoJson of the features that a user is searching by, which in this case is centerline ids
 5. queryDataCacheWithAnArrayOfIds(array of civic address ids)
 
 
@@ -22,5 +22,12 @@ expect $stateParams.id to be a comma separated list of pinnums (for owners these
 1. queryBackend(crossReferenceTable, {where :  pinnum in (pinnums)}): Crossreference the pinnums to get the civic address ids for each pinnum
 2. build an array of civic address ids from cross reference table
 3. build a map of pinnums to civic address ids
-4. addGeoJsonForSearchToDataCache(array of centerline ids)
+4. addGeoJsonForSearchToDataCache(array of civic address ids): adds a property on the dataCache object called searchGeoJSON that contains the GeoJson of the features that a user is searching by, which in this case is the civic address ids associated with the properties
 5. queryDataCacheWithAnArrayOfIds(array of civic address ids)
+
+## if $stateParams.searchby == 'neighborhood' 
+expect $stateParams.id to be a neighborhood name
+
+Neighborhoods don't use the data cache, since the neighborhood names are already in all the necessary tables
+
+1. addGeoJsonForSearchToDataCache(array of centerline ids)
